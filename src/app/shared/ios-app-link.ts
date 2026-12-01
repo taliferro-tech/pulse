@@ -1,13 +1,7 @@
-import { GET_THE_APP_PRODUCTS, GetTheAppProduct, appStoreUrl, isLiveOnAppStore } from '@taliferro/ui/platform/get-the-app.model';
+import { GET_THE_APP_PRODUCTS, appStoreUrl, isLiveOnAppStore } from '@taliferro/ui/platform/get-the-app.model';
 
 /** TestFlight public link for the Early Adopters group (used until the App Store listing is live). */
 export const PULSE_TESTFLIGHT_URL = 'https://testflight.apple.com/join/EG18edbX';
-
-/**
- * 16Ahead Pulse's real App Store id. @taliferro/ui 1.0.2 ships an old id
- * (6815127062); drop this override once the package carries 6837875919.
- */
-export const PULSE_PRODUCT: GetTheAppProduct = { ...GET_THE_APP_PRODUCTS.pulse, appleId: '6837875919' };
 
 export interface IosAppLink {
   live: boolean;
@@ -23,7 +17,7 @@ export const IOS_APP_LINK_PENDING: IosAppLink = { live: false, href: PULSE_TESTF
  * when the listing goes live.
  */
 export async function pulseIosAppLink (): Promise<IosAppLink> {
-  const product = PULSE_PRODUCT;
+  const product = GET_THE_APP_PRODUCTS.pulse;
   return ( await isLiveOnAppStore( product ) ) ?
     { live: true, href: appStoreUrl( product ) } :
     IOS_APP_LINK_PENDING;
