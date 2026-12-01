@@ -30,9 +30,9 @@ export const routes: Routes = [
       import( './features/help/help.component' ).then( ( m ) => m.HelpComponent ),
   },
   {
-    // Product page for the iPhone app (16Ahead Pulse), with the TestFlight beta link.
+    // Product page for the iPhone app (16Ahead Pulse): App Store link once live, TestFlight until then.
     path: 'ios',
-    data: { meta: { title: '16Ahead Pulse for iPhone — join the beta | 16Ahead', description: '16Ahead Pulse brings Pulse to iPhone: the question, the responses, and the read on the room, wherever the moment happens. Join the beta on TestFlight.' } satisfies PageMeta },
+    data: { meta: { title: '16Ahead Pulse for iPhone | 16Ahead', description: '16Ahead Pulse brings Pulse to iPhone: the question, the responses, and the read on the room, wherever the moment happens. Download it on the App Store.' } satisfies PageMeta },
     loadComponent: () =>
       import( './features/app-showcase/app-showcase.component' ).then( ( m ) => m.AppShowcaseComponent ),
   },

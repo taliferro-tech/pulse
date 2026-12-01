@@ -13,6 +13,7 @@ import {
   getTheAppFaqs,
   isLiveOnAppStore,
 } from '@taliferro/ui/platform/get-the-app.model';
+import { PULSE_PRODUCT } from '../../shared/ios-app-link';
 import { WriteAccessService, WriteAccessState } from '../../services/write-access.service';
 import { WebCheckoutService } from '../../shared/write-access/web-checkout.service';
 import { WriteAccessPromptService } from '../../shared/write-access/write-access-prompt.service';
@@ -54,7 +55,7 @@ export class GetTheAppComponent implements OnInit {
 
   async ngOnInit (): Promise<void> {
     const key = ( this.route.snapshot.data['product'] as GetTheAppProductKey | undefined ) || this.productKey;
-    this.product = GET_THE_APP_PRODUCTS[key];
+    this.product = key === 'pulse' ? PULSE_PRODUCT : GET_THE_APP_PRODUCTS[key];
     this.faqs = getTheAppFaqs( this.product );
     this.state$ = this.writeAccess.state( key );
     this.title.setTitle( `Pricing — ${this.product.shortName} | 16Ahead` );

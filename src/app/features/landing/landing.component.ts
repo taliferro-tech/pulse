@@ -5,6 +5,7 @@ import { ThemeMode, currentTheme } from '@taliferro/ui/platform/theme';
 import { AlsoFromUsComponent } from '../../shared/also-from-us/also-from-us.component';
 import { LandingEngagementService } from '../../services/landing-engagement.service';
 import { SiteFooterComponent } from '../../shared/site-footer/site-footer.component';
+import { IOS_APP_LINK_PENDING, pulseIosAppLink } from '../../shared/ios-app-link';
 
 /**
  * The signed-out home (design_handoff_todd_pulse 2a). The hero plays the
@@ -30,6 +31,8 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   private videoObserver?: IntersectionObserver;
   private systemTheme?: MediaQueryList;
   private readonly syncTheme = (): void => this.theme.set( currentTheme() );
+  /** App Store once the listing is live, TestFlight until then. */
+  readonly iosApp = signal( IOS_APP_LINK_PENDING );
 
   readonly steps = [
     { n: 1, title: 'Write', tint: 'green', copy: 'Tell 16Ahead what you want to find out and she drafts the questions. Change anything, or write your own. Free, as many as you like.' },
@@ -63,6 +66,7 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit (): void {
     if ( typeof window !== 'undefined' ) this.theme.set( currentTheme() );
+    void pulseIosAppLink().then( ( link ) => this.iosApp.set( link ) );
     this.landingContext.start( {
       featureKey: 'pulse',
       title: 'Pulse Landing',

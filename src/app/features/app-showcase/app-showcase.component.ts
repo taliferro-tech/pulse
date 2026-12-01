@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { IOS_APP_LINK_PENDING, pulseIosAppLink } from '../../shared/ios-app-link';
 
 @Component( {
   selector: 'app-pulse-app-showcase',
@@ -9,9 +10,13 @@ import { RouterModule } from '@angular/router';
   templateUrl: './app-showcase.component.html',
   styleUrl: './app-showcase.component.css'
 } )
-export class AppShowcaseComponent {
-  /** TestFlight public link for the Early Adopters group. */
-  readonly betaUrl = 'https://testflight.apple.com/join/EG18edbX';
+export class AppShowcaseComponent implements OnInit {
+  /** App Store once the listing is live, TestFlight until then. */
+  readonly iosApp = signal( IOS_APP_LINK_PENDING );
+
+  ngOnInit (): void {
+    void pulseIosAppLink().then( ( link ) => this.iosApp.set( link ) );
+  }
 
   readonly highlights = [
     { heading: 'Build the question wherever the idea starts', copy: 'Create a pulse from your phone while the conversation is still fresh, then publish it when the question is ready.' },
