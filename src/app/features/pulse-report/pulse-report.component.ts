@@ -10,6 +10,7 @@ import { startMetaPixel, trackMetaPixel } from '../../shared/meta-pixel';
 import { TechReportComponent } from '../../shared/tech-report/tech-report.component';
 import { buildReportView } from '../../shared/tech-report/tech-report.view';
 
+import { SaPreloaderComponent } from '../../shared/sa-preloader/sa-preloader.component';
 /**
  * /report/:token - a respondent's private paid-report page (backend
  * survey/pulseReports.service.js). Opens right after they answer:
@@ -26,7 +27,7 @@ import { buildReportView } from '../../shared/tech-report/tech-report.view';
 @Component( {
   selector: 'app-pulse-report',
   standalone: true,
-  imports: [TechReportComponent],
+  imports: [SaPreloaderComponent, TechReportComponent],
   template: `
     @if (reportView(); as rv) {
       <app-tech-report [view]="rv" [debriefUrl]="report()?.debriefUrl || ''" [busy]="busy()" [error]="actionError()" (unlock)="unlock()" />
@@ -50,7 +51,7 @@ import { buildReportView } from '../../shared/tech-report/tech-report.view';
           @switch (r.status) {
             @case ('generating') {
               <div class="pr-card">
-                <span class="pr-spinner" aria-hidden="true"></span>
+                <sa-preloader mode="spinner" [size]="40"></sa-preloader>
                 <h1>Writing your report{{ r.firstName ? ', ' + r.firstName : '' }}…</h1>
                 <p class="pr-lede">We're reading your answers now. This usually takes a minute or two. You can leave this page; we've emailed you a link to come back.</p>
               </div>
@@ -135,7 +136,7 @@ import { buildReportView } from '../../shared/tech-report/tech-report.view';
             }
           }
           } @else {
-            <span class="pr-spinner" aria-label="Loading"></span>
+            <sa-preloader mode="spinner" [size]="40" status="Loading"></sa-preloader>
           }
         }
       </main>

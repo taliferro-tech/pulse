@@ -1,4 +1,4 @@
-<div class="p-page"> @if (surveys() === null && !loadFailed()) { <div class="h-loading" aria-busy="true"><span class="h-spinner"></span></div> } @else if (surveys() === null && loadFailed()) { <div class="p-card h-failed"><span>Your pulses didn't load.</span><button type="button" class="p-btn p-btn--bg" (click)="load()">Try again</button></div> } @else if (rows().length === 0) { <app-new-pulse [embedded]="true" /> } @else { <div class="h">
+<div class="p-page"> @if (surveys() === null && !loadFailed()) { <div class="h-loading" aria-busy="true"><sa-preloader mode="spinner" [size]="40"></sa-preloader></div> } @else if (surveys() === null && loadFailed()) { <div class="p-card h-failed"><span>Your pulses didn't load.</span><button type="button" class="p-btn p-btn--bg" (click)="load()">Try again</button></div> } @else if (rows().length === 0) { <app-new-pulse [embedded]="true" /> } @else { <div class="h">
     <div class="h-head">
       <h1>{{ hello() }}</h1>
       <p>Ask a few questions, share one link, and 16Ahead tells you what the answers mean.</p>

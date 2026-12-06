@@ -5,6 +5,7 @@ import { firstValueFrom, filter, take } from 'rxjs';
 import { PulseAuthService } from '../../../services/pulse-auth.service';
 import { PulseStore } from '../pulse.store';
 
+import { SaPreloaderComponent } from '../../../shared/sa-preloader/sa-preloader.component';
 /**
  * /survey/:id - loads the pulse once for its three steps (write, share,
  * results) and provides the PulseStore they share. Signed out, it goes to
@@ -13,11 +14,11 @@ import { PulseStore } from '../pulse.store';
 @Component( {
   selector: 'app-pulse-shell',
   standalone: true,
-  imports: [RouterOutlet, RouterLink],
+  imports: [SaPreloaderComponent, RouterOutlet, RouterLink],
   providers: [PulseStore],
   template: `
     @if (store.loading() && !store.survey()) {
-      <div class="p-page shell-state" aria-busy="true"><span class="shell-spinner"></span></div>
+      <div class="p-page shell-state" aria-busy="true"><sa-preloader mode="spinner" [size]="40"></sa-preloader></div>
     } @else if (store.loadError()) {
       <div class="p-page shell-state">
         <h1>{{ store.loadError() === 'not_found' ? "We couldn't find that pulse." : "This pulse didn't load." }}</h1>

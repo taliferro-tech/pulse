@@ -14,6 +14,7 @@ import { plural, pulseLink, pulseStatus, shortDate, timeAgo } from '../pulse-sta
 import { buildCsv } from './results-csv';
 import { respondentLabels } from './results-who';
 
+import { SaPreloaderComponent } from '../../../shared/sa-preloader/sa-preloader.component';
 const THEME_TINTS = ['pink', 'yellow', 'green', 'cyan', 'violet'];
 
 interface Bar { label: string; count: number; pct: number; color: string; }
@@ -26,7 +27,7 @@ interface Bar { label: string; count: number; pct: number; color: string; }
 @Component( {
   selector: 'app-results-step',
   standalone: true,
-  imports: [PulseBarComponent, IconComponent],
+  imports: [SaPreloaderComponent, PulseBarComponent, IconComponent],
   templateUrl: './results-step.component.html',
   styleUrl: './results-step.component.css',
 } )

@@ -23,6 +23,7 @@ import {
   pulseStatus,
 } from '../pulse-state';
 
+import { SaPreloaderComponent } from '../../../shared/sa-preloader/sa-preloader.component';
 type Filter = 'all' | PulseStatus;
 
 const LATER_KEY = 'pulse-next-move-later';
@@ -49,7 +50,7 @@ interface Row {
 @Component( {
   selector: 'app-pulses-home',
   standalone: true,
-  imports: [RouterLink, IconComponent, NewPulseComponent],
+  imports: [SaPreloaderComponent, RouterLink, IconComponent, NewPulseComponent],
   templateUrl: './pulses-home.component.html',
   styleUrl: './pulses-home.component.css',
 } )

@@ -9,7 +9,7 @@
       <span class="ts-progress__track"><span [style.width.%]="progress()"></span></span>
     </span> }
   </header>
-  <main class="ts-stage"> @switch (phase()) { @case ('loading') { <span class="ts-spinner" aria-label="Loading"></span> } @case ('unavailable') { <div class="ts-card ts-card--message">
+  <main class="ts-stage"> @switch (phase()) { @case ('loading') { <sa-preloader mode="spinner" [size]="40" status="Loading"></sa-preloader> } @case ('unavailable') { <div class="ts-card ts-card--message">
       <h1 class="ts-q">This link isn't working</h1>
       <p class="ts-lede">Ask the person who sent it for a fresh link.</p>
     </div> } @case ('intro') { <div class="ts-card ts-card--intro">

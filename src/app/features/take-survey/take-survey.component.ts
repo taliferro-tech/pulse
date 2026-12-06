@@ -11,6 +11,7 @@ import { startMetaPixel, trackMetaPixel, trackMetaPixelCustom } from '../../shar
 import { typeMeta } from '../pulse/pulse-state';
 import { environment } from '../../../environments/environment';
 
+import { SaPreloaderComponent } from '../../shared/sa-preloader/sa-preloader.component';
 type Phase = 'loading' | 'unavailable' | 'closed' | 'intro' | 'answer' | 'identity' | 'sending' | 'done' | 'already';
 
 /** One line of a pulse's intro: "Price: The preview is free." -> a label and its text. */
@@ -45,7 +46,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 @Component( {
   selector: 'app-take-survey',
   standalone: true,
-  imports: [RouterLink, IconComponent],
+  imports: [SaPreloaderComponent, RouterLink, IconComponent],
   templateUrl: './take-survey.component.html',
   styleUrl: './take-survey.component.css',
 } )
