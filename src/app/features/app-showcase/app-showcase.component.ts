@@ -2,11 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { IOS_APP_LINK_PENDING, pulseIosAppLink } from '../../shared/ios-app-link';
+import { SiteFooterComponent } from '../../shared/site-footer/site-footer.component';
 
 @Component( {
   selector: 'app-pulse-app-showcase',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [SiteFooterComponent, CommonModule, RouterModule],
   templateUrl: './app-showcase.component.html',
   styleUrl: './app-showcase.component.css'
 } )
