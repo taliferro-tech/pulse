@@ -99,6 +99,7 @@ export interface PulseReportPublic {
   referral: PulseReferral | null;
   /** The owner's Meta Pixel (digits) or ''. */
   metaPixelId?: string;
+  microsoftUetId?: string;
 }
 
 /** The owner's review queue. */

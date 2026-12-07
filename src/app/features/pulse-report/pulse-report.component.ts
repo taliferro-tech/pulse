@@ -7,6 +7,7 @@ import { PulseReferralProvider, PulseReportPublic } from '../../models/pulse-rep
 import { SurveyApiService } from '../../services/survey-api.service';
 import { renderReportMarkdown } from '../../shared/report-markdown';
 import { startMetaPixel, trackMetaPixel } from '../../shared/meta-pixel';
+import { startMicrosoftUet, trackMicrosoftUet } from '../../shared/microsoft-uet';
 import { TechReportComponent } from '../../shared/tech-report/tech-report.component';
 import { buildReportView } from '../../shared/tech-report/tech-report.view';
 
@@ -242,6 +243,7 @@ export class PulseReportComponent implements OnInit {
       this.report.set( report );
       this.loadError.set( '' );
       startMetaPixel( report.metaPixelId );
+      startMicrosoftUet( report.microsoftUetId );
       // Keep checking while it's being written, and while paid-but-unreleased
       // (slowly) so a release shows without a refresh.
       if ( report.status === 'generating' ) this.schedule( 4000 );
@@ -267,6 +269,7 @@ export class PulseReportComponent implements OnInit {
     try {
       const r = this.report();
       trackMetaPixel( r?.metaPixelId, 'InitiateCheckout', { content_name: r?.productName, value: r?.priceUsd, currency: 'USD' } );
+      trackMicrosoftUet( r?.microsoftUetId, 'begin_checkout', { event_label: r?.productName, revenue_value: r?.priceUsd, currency: 'USD' } );
       const { checkoutUrl } = await firstValueFrom( this.api.startReportCheckout( this.token ) );
       window.location.href = checkoutUrl;
     } catch ( error ) {
